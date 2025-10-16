@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti, Mi Amor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float 6s infinite ease-in-out;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 50px 40px;
+            max-width: 600px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 2;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #d946ef;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .letter {
+            color: #333;
+            line-height: 1.8;
+            font-size: 1.1em;
+            text-align: justify;
+        }
+
+        .letter p {
+            margin-bottom: 20px;
+            animation: slideIn 1s ease-out backwards;
+        }
+
+        .letter p:nth-child(1) { animation-delay: 0.2s; }
+        .letter p:nth-child(2) { animation-delay: 0.4s; }
+        .letter p:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .signature {
+            text-align: right;
+            font-style: italic;
+            color: #d946ef;
+            font-size: 1.3em;
+            margin-top: 30px;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .decoration {
+            text-align: center;
+            font-size: 2em;
+            margin: 20px 0;
+            animation: rotate 3s infinite linear;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .highlight {
+            color: #ec4899;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    
+    <div class="container">
+        <h1>💖 Para ti, Mi niña hermosa 💖</h1>
+        
+        <div class="letter">
+            <p>
+                Desde el momento en que entraste en mi vida, todo cambió. Cada día a tu lado es un regalo que atesoro 
+                en mi corazón y mi memoria. Tus <span class="highlight">sonrisas iluminan</span> mis días y tu amor hace que yo sea una mejor
+                 persona cada día, siempre aprendo cosas contigo, gracias por estar en mi vida.
+            </p>
+            
+            <p>
+                No hay palabras suficientes para expresar lo que siento por ti. 
+                Eres mi <span class="highlight">inspiración</span> y mi <span class="highlight">alegría. 
+                    Contigo he descubierto un amor real y quiero seguir viviendo eso a tu lado.
+            </p>
+            
+            <p>
+                Gracias por ser tú, por tu paciencia, tu cariño y por elegirme cada día. Quiero que sepas que <span class="highlight">te amo</span> 
+                más de lo que las palabras pueden expresar, y que estaré aquí para ti porque eres muy importante para mí.
+            </p>
+        </div>
+        
+        <div class="decoration">✨</div>
+        
+        <div class="signature">
+            Con todo mi amor,<br>
+            Solo tuyo uwu ❤️
+        </div>
+    </div>
+
+    <script>
+        // Crear corazones flotantes
+        const heartsContainer = document.getElementById('hearts');
+        const heartSymbols = ['💖', '💕', '💗', '💓', '💝', '❤️'];
+        
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            heartsContainer.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+        
+        // Crear corazones cada 800ms
+        setInterval(createHeart, 800);
+        
+        // Crear algunos corazones iniciales
+        for (let i = 0; i < 5; i++) {
+            setTimeout(createHeart, i * 200);
+        }
+    </script>
+</body>
+</html>
